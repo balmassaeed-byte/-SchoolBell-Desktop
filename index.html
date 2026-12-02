@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرس مدرسة الحميدية الثانوية للبنين</title>
+<style>
+:root{--navy:#03163d;--blue:#0752a9;--gold:#ffbf35;--gold2:#ffe59a;--white:#fff}
+*{box-sizing:border-box} body{margin:0;color:#fff;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#1974b9 0,#092b63 45%,#020d2a 100%);min-height:100vh;overflow:auto}
+.app{max-width:1600px;min-height:100vh;margin:auto;padding:14px 18px 12px;display:flex;flex-direction:column;gap:12px}
+header{height:142px;border:4px solid #e9a92d;border-radius:28px;background:linear-gradient(110deg,#041337,#0b4d9a 48%,#041337);box-shadow:0 0 18px #00bfff, inset 0 0 20px #2479c9;display:flex;align-items:center;justify-content:center;position:relative;text-align:center}
+header:before,header:after{content:"✦";position:absolute;color:#ffd15c;font-size:70px;text-shadow:0 0 12px #ff9d00}header:before{right:22px}header:after{left:22px}
+.school{font-size:clamp(25px,3.2vw,48px);font-weight:900;color:#ffd35e;text-shadow:2px 4px 2px #281000,0 0 14px #ffb000}.motto{font-size:clamp(17px,1.7vw,25px);font-weight:bold;margin-top:7px}
+.topline{display:grid;grid-template-columns:1fr 1fr 170px;gap:12px;align-items:center}
+.info{border:3px solid #e9b54c;border-radius:22px;background:linear-gradient(#1261b0,#03183e);padding:10px 18px;text-align:center;font-size:21px;box-shadow:0 0 12px #00baff}
+.info strong{display:block;font-size:27px;margin-top:4px}
+.bellbox{height:140px;display:flex;align-items:center;justify-content:center;position:relative}
+.bell-svg{width:132px;height:140px;overflow:visible;filter:drop-shadow(0 8px 5px #000) drop-shadow(0 0 14px #ffb000);transform-origin:50% 18%;animation:ring .75s ease-in-out infinite alternate}
+@keyframes ring{0%{transform:rotate(-13deg)}100%{transform:rotate(13deg)}}
+.sound{position:absolute;inset:12px 0;pointer-events:none;border-radius:50%;border-left:5px solid #ff9d25;border-right:5px solid #ff9d25;opacity:.7;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.22);opacity:0}}
+.ribbon{align-self:center;min-width:46%;padding:10px 35px;text-align:center;color:#1d1200;font-weight:900;font-size:clamp(25px,2.5vw,39px);background:linear-gradient(#fff0a8,#ffb51e 48%,#d87900);border:4px solid #ffe49a;border-radius:18px;box-shadow:0 5px 0 #743c00,0 0 15px #ffcf47}
+.main{flex:1;display:grid;grid-template-columns:1.05fr 1.95fr;gap:14px;min-height:360px}
+.timerpanel,.subjects{border:4px solid #e9b54c;border-radius:30px;background:linear-gradient(145deg,#064e9c,#03143b 72%);box-shadow:inset 0 0 20px #168bff,0 0 15px #00aaff;padding:18px}
+.timerpanel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.timerlabel{font-size:clamp(24px,2.5vw,39px);font-weight:900;margin-bottom:12px}
+.count{font-size:clamp(70px,8vw,125px);font-weight:900;color:#ff263d;letter-spacing:2px;text-shadow:0 5px 3px #55000b,0 0 15px #ff243d;direction:ltr}
+.goldtag{margin-top:15px;padding:10px 28px;border-radius:12px;background:linear-gradient(#fff0a0,#ffb323);color:#251400;font-size:25px;font-weight:900;border:3px solid #fff0a0}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:12px}
+.subject{border:3px solid #a6eaff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;background:linear-gradient(145deg,#0876d5,#041a4c);box-shadow:inset 0 0 13px #70d8ff,0 3px 8px #000;min-height:95px}
+.subject:nth-child(3n+1){background:linear-gradient(145deg,#0060a8,#071b53)}.subject:nth-child(3n+2){background:linear-gradient(145deg,#168b29,#034018)}.subject:nth-child(3n){background:linear-gradient(145deg,#7830b8,#25074e)}
+.subject .grade{font-size:clamp(14px,1.3vw,20px);font-weight:bold}.subject .name{font-size:clamp(19px,1.8vw,27px);font-weight:900;margin-top:7px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+nav button{border:3px solid #f3c45e;border-radius:24px;background:linear-gradient(#126bc2,#03173d);color:white;font-size:clamp(16px,1.5vw,23px);font-weight:bold;padding:15px 6px;box-shadow:0 0 12px #00aaff;cursor:pointer}
+nav button:hover,.subject:hover{filter:brightness(1.25);transform:translateY(-2px)}
+footer{border:3px solid #eab447;border-radius:20px;background:linear-gradient(90deg,#031337,#0752a3,#031337);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;font-size:clamp(13px,1.2vw,18px);font-weight:bold}
+.fixed{color:#ffdb69}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.dialog{width:min(850px,96vw);max-height:90vh;overflow:auto;background:#071d49;border:3px solid var(--gold);border-radius:22px;padding:22px;box-shadow:0 0 25px #00aaff}.dialog h2{margin-top:0;color:#ffd36a}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field input,.field textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #7bbcff;font-size:16px}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.actions button{padding:10px 20px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.save{background:#ffbf35}.close{background:#dce9ff}
+@media(max-width:850px){.app{padding:8px}.topline{grid-template-columns:1fr 1fr}.bellbox{grid-column:1/-1;height:90px}.bell{font-size:70px}.main{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}.subject{min-height:85px}nav{grid-template-columns:repeat(2,1fr)}footer{flex-direction:column}.formgrid{grid-template-columns:1fr}header{height:115px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="school" id="schoolName">مدرسة الحميدية الثانوية للبنين</div><div class="motto" id="motto">بالعلم نرتقي ... وبالقيم نتميز</div></div></header>
+<div class="topline">
+ <div class="info">اليوم والتاريخ<strong id="date">--</strong></div>
+ <div class="info">الوقت الحالي<strong id="clock" dir="ltr">--:--:--</strong></div>
+ <div class="bellbox" aria-label="جرس المدرسة المتحرك">
+  <div class="sound"></div>
+  <svg class="bell-svg" viewBox="0 0 180 190" role="img" aria-label="جرس ذهبي">
+    <defs>
+      <linearGradient id="goldBell" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff4a6"/><stop offset=".28" stop-color="#ffc52e"/>
+        <stop offset=".58" stop-color="#e88700"/><stop offset=".82" stop-color="#ffdc62"/>
+        <stop offset="1" stop-color="#9c4b00"/>
+      </linearGradient>
+      <linearGradient id="goldRim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffad12"/>
+        <stop offset="1" stop-color="#8f4300"/>
+      </linearGradient>
+      <filter id="bellGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path d="M90 13 C76 13 68 23 68 37 L68 43 L112 43 L112 37 C112 23 104 13 90 13Z" fill="url(#goldRim)" stroke="#ffe99a" stroke-width="4"/>
+    <path d="M83 40 C83 30 97 30 97 40 L97 53 L83 53Z" fill="url(#goldBell)" stroke="#9b5100" stroke-width="3"/>
+    <path d="M90 48 C53 48 45 76 43 108 C41 132 31 145 20 151 L20 160 L160 160 L160 151 C149 145 139 132 137 108 C135 76 127 48 90 48Z" fill="url(#goldBell)" stroke="#ffdf76" stroke-width="5" filter="url(#bellGlow)"/>
+    <path d="M53 111 C55 79 63 62 82 57" fill="none" stroke="#fff6bf" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M17 158 Q90 173 163 158 L157 171 Q90 184 23 171Z" fill="url(#goldRim)" stroke="#ffe99a" stroke-width="3"/>
+    <path d="M76 172 Q90 184 104 172 L101 181 Q90 193 79 181Z" fill="#d87800" stroke="#ffdc62" stroke-width="3"/>
+    <circle cx="90" cy="181" r="8" fill="url(#goldRim)" stroke="#fff0a0" stroke-width="2"/>
+  </svg>
+</div>
+</div>
+<div class="ribbon" id="periodTitle">الحصة الأولى</div>
+<div class="main">
+ <section class="timerpanel"><div class="timerlabel">الوقت المتبقي</div><div class="count" id="countdown">45:00</div><div class="goldtag" id="timerCaption">لكافة الصفوف</div><div class="actions"><button class="save" onclick="toggleTimer()">بدء / إيقاف</button><button class="close" onclick="resetTimer()">إعادة ضبط</button></div></section>
+ <section class="subjects" id="subjects"></section>
+</div>
+<nav>
+ <button onclick="openAdmin()">⚙️<br>الإعدادات العامة</button>
+ <button onclick="showReport()">▥<br>التقارير والإحصائيات</button>
+ <button onclick="ringBell()">🔔<br>إدارة الجرس</button>
+ <button onclick="showSchedule()">▦<br>إدارة الجدول</button>
+ <button onclick="resetHome()">⌂<br>الصفحة الرئيسية</button>
+</nav>
+<footer><span class="fixed" id="copyright">برمجة وتصميم طلاب العاشر والأستاذ بسام المساعيد – مدرسة الحميدية الثانوية للبنين</span><span id="principal">المدير: أحمد هلال الشبار</span></footer>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">لوحة إدارة المدرسة</h2><div id="modalBody"></div><div class="actions"><button class="save" id="saveSettings">حفظ التعديلات</button><button class="close" onclick="closeModal()">إغلاق</button></div></div></div>
+<script>
+const defaults={school:"مدرسة الحميدية الثانوية للبنين",motto:"بالعلم نرتقي ... وبالقيم نتميز",principal:"أحمد هلال الشبار",period:"الحصة الأولى",minutes:45,subjects:[
+["الصف الرابع","علوم","🧪"],["الصف الخامس","رياضيات","➗"],["الصف السادس","رياضة","⚽"],["الصف السابع","فن","🎨"],["الصف الثامن","تربية إسلامية","📖"],["الصف التاسع","لغة عربية","✒️"],["الصف العاشر","ثقافة مالية","📈"],["الصف الحادي عشر الأكاديمي","الأحياء","🧬"],["الصف الثاني ثانوي الأكاديمي","الكيمياء","⚗️"]
+]};
+let settings=loadSettings(),remaining=settings.minutes*60,running=false,timer=null;
+function loadSettings(){try{return {...defaults,...JSON.parse(localStorage.getItem("sb_settings")||"{}")}}catch(e){return {...defaults}}}
+function save(){localStorage.setItem("sb_settings",JSON.stringify(settings));render();closeModal()}
+function render(){document.title="جرس "+settings.school;document.getElementById("schoolName").textContent=settings.school;document.getElementById("motto").textContent=settings.motto;document.getElementById("principal").textContent="المدير: "+settings.principal;document.getElementById("periodTitle").textContent=settings.period;document.getElementById("timerCaption").textContent="لكافة الصفوف";document.getElementById("subjects").innerHTML=settings.subjects.map(s=>`<div class="subject"><div class="grade">${esc(s[0])}</div><div class="name">${esc(s[1])} ${s[2]||""}</div></div>`).join("");showTime();showCount()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTime(){const d=new Date();document.getElementById("date").textContent=new Intl.DateTimeFormat("ar-JO",{weekday:"long",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);document.getElementById("clock").textContent=d.toLocaleTimeString("en-GB")}
+function showCount(){let m=Math.floor(remaining/60),s=remaining%60;document.getElementById("countdown").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function toggleTimer(){running=!running;if(running&&!timer)timer=setInterval(()=>{if(remaining>0){remaining--;showCount()}else{clearInterval(timer);timer=null;running=false;ringBell()}},1000);else if(!running&&timer){clearInterval(timer);timer=null}}
+function resetTimer(){if(timer)clearInterval(timer);timer=null;running=false;remaining=settings.minutes*60;showCount()}
+function ringBell(){try{const C=window.AudioContext||window.webkitAudioContext;const c=new C();[0,.35,.7].forEach((t)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.28);o.start(c.currentTime+t);o.stop(c.currentTime+t+.3)})}catch(e){}}
+function openAdmin(){const pin=prompt("أدخل كلمة مرور الإدارة:");if(pin!=="1234"){if(pin!==null)alert("كلمة المرور غير صحيحة");return}
+document.getElementById("modalTitle").textContent="إعدادات إدارة المدرسة";document.getElementById("modalBody").innerHTML=`
+<div class="formgrid">
+<div class="field"><label>اسم المدرسة (قابل للتعديل)</label><input id="fSchool" value="${esc(settings.school)}"></div>
+<div class="field"><label>اسم المدير</label><input id="fPrincipal" value="${esc(settings.principal)}"></div>
+<div class="field"><label>الشعار النصي</label><input id="fMotto" value="${esc(settings.motto)}"></div>
+<div class="field"><label>اسم الحصة الحالية</label><input id="fPeriod" value="${esc(settings.period)}"></div>
+<div class="field"><label>مدة الحصة بالدقائق</label><input id="fMinutes" type="number" min="1" max="180" value="${settings.minutes}"></div>
+</div><h3>المواد والصفوف (سطر لكل صف: اسم الصف | المادة | رمز)</h3><textarea id="fSubjects" rows="9">${settings.subjects.map(s=>s.join(" | ")).join("\n")}</textarea>
+<p>كلمة مرور الإدارة الافتراضية: 1234. غيّرها بعد تثبيت النسخة النهائية.</p>`;
+document.getElementById("saveSettings").onclick=()=>{settings.school=document.getElementById("fSchool").value;settings.principal=document.getElementById("fPrincipal").value;settings.motto=document.getElementById("fMotto").value;settings.period=document.getElementById("fPeriod").value;settings.minutes=Math.max(1,Number(document.getElementById("fMinutes").value)||45);settings.subjects=document.getElementById("fSubjects").value.split("\n").map(x=>x.split("|").map(y=>y.trim())).filter(x=>x[0]&&x[1]);resetTimer();save()};document.getElementById("modal").style.display="flex"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function showReport(){alert("التقارير والإحصائيات ستُفعّل في المرحلة التالية بعد إضافة سجل الحصص والجرس.")}
+function showSchedule(){alert("إدارة الجدول الأسبوعي ستُفعّل في المرحلة التالية.")}
+function resetHome(){render();resetTimer()}
+render();setInterval(showTime,1000);
+</script>
+</body></html>
