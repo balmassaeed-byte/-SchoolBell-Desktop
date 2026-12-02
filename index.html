@@ -50,8 +50,9 @@ var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","�
 var defaults={school:"مدرسة الحميدية الثانوية للبنين",motto:"بالعلم نرتقي ... وبالقيم نتميز",principal:"أحمد هلال الشبار",period:"الحصة الأولى",minutes:45,subjects:[["الصف الرابع","علوم","🧪"],["الصف الخامس","رياضيات","➗"],["الصف السادس","رياضة","⚽"],["الصف السابع","فن","🎨"],["الصف الثامن","تربية إسلامية","📖"],["الصف التاسع","لغة عربية","✒️"],["الصف العاشر","ثقافة مالية","📈"],["الصف الحادي عشر الأكاديمي","الأحياء","🧬"],["الصف الثاني ثانوي الأكاديمي","الكيمياء","⚗️"]]};
 function readStore(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert("تعذر حفظ البيانات. تحقق من مساحة التخزين.");return false}}
-var settings=readStore("sb_settings",defaults);
-if(!settings.subjects||!settings.subjects.length)settings.subjects=defaults.subjects.slice(0);
+var savedSettings=readStore("sb_settings",{});
+var settings=Object.assign({},defaults,savedSettings);
+if(!Array.isArray(settings.subjects)||!settings.subjects.length)settings.subjects=defaults.subjects.slice(0);
 var schedule=readStore("sb_schedule",[]);
 var records=readStore("sb_records",[]);
 var adminPassword=localStorage.getItem("sb_admin_password")||"1234";
