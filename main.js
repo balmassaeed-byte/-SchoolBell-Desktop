@@ -3,21 +3,26 @@ const path = require("path");
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1366,
-    height: 768,
-    minWidth: 960,
-    minHeight: 600,
+    width: 1536,
+    height: 864,
+    minWidth: 1024,
+    minHeight: 650,
     show: false,
-    backgroundColor: "#061a42",
+    backgroundColor: "#031535",
     autoHideMenuBar: true,
+    title: "SchoolBell - جرس مدرسة الحميدية",
     webPreferences: {
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      spellcheck: false
     }
   });
 
   win.loadFile(path.join(__dirname, "index.html"));
-  win.once("ready-to-show", () => win.show());
+  win.once("ready-to-show", () => {
+    win.show();
+    win.maximize();
+  });
 }
 
 app.whenReady().then(() => {
