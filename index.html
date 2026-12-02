@@ -155,6 +155,89 @@ footer{border:4px solid #f0c45d;border-radius:26px;padding:9px 22px;background:l
 @media(max-width:1100px){body{overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto auto auto auto auto auto}.main{grid-template-columns:minmax(300px,.9fr) minmax(0,1.4fr)}.hourglass-art{opacity:.75}}
 @media(max-width:700px){.school{white-space:normal;font-size:22px}.hero{padding:14px 52px}.flag{width:54px}.main{grid-template-columns:1fr}.hourglass-art{width:70px;height:130px}.timerpanel{min-height:280px}.subjects{grid-template-rows:repeat(5,82px)}}
 
+
+/* Premium dashboard finish — homepage visual redesign */
+:root{--gold:#ffd56d;--gold2:#fff2bd;--cyan:#35dfff;--deep:#020d2c}
+html,body{min-height:100%;background:#04142e}
+body{background:
+ radial-gradient(ellipse at 50% -8%,#fff 0,#bcefff 13%,#49b9ed 34%,transparent 57%),
+ linear-gradient(180deg,#64c9f2 0%,#c4edff 20%,#1b78b9 34%,#06275d 72%,#020d2c 100%);
+ background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;
+ background:linear-gradient(180deg,#fff8 0 2%,transparent 18%),
+ repeating-linear-gradient(90deg,transparent 0 68px,#ffffff0c 70px 73px,transparent 76px 138px),
+ radial-gradient(ellipse at 50% 42%,transparent 0 35%,#00143b44 78%)}
+.app{width:min(100%,1680px);min-height:100vh;padding:12px 18px 11px;gap:9px;
+ grid-template-rows:minmax(108px,14vh) minmax(68px,9vh) minmax(58px,7vh) minmax(300px,1fr) minmax(86px,12vh) minmax(48px,7vh)}
+.app:before{inset:126px 0 66px;border:3px solid #b6f2ff88;border-radius:24px;
+ background:linear-gradient(180deg,#b9f0ffb8 0%,#4ebbe9a8 23%,#07549bbd 58%,#031a49e8 100%);
+ box-shadow:inset 0 0 45px #d8f8ff66,0 0 25px #008eea55}
+.school-skyline{top:120px;height:260px;opacity:.55;filter:drop-shadow(0 8px 10px #06385c66);
+ background:linear-gradient(180deg,#f2fbff 0 15%,#d5e9ee 16% 70%,#8baebc 71% 100%),
+ repeating-linear-gradient(90deg,transparent 0 38px,#17628c 40px 44px,transparent 47px 83px);
+ clip-path:polygon(0 35%,6% 35%,6% 5%,19% 5%,19% 30%,30% 30%,30% 0,42% 0,42% 25%,57% 25%,57% 7%,72% 7%,72% 28%,86% 28%,86% 2%,100% 2%,100% 100%,0 100%)}
+.hero{border:5px solid #f8d276;border-radius:38px;padding:10px 145px 9px;
+ background:linear-gradient(100deg,#020b25 0%,#09275e 24%,#04143a 50%,#09275e 76%,#020b25 100%);
+ box-shadow:inset 0 0 0 2px #fff8,inset 0 0 30px #36caff80,0 0 0 3px #159ce5,0 9px 20px #00102bcc}
+.hero:before,.hero:after{font-size:100px;color:#ffdc83;text-shadow:0 2px 0 #9b5c10,0 5px 9px #000;opacity:.96}
+.school{font-size:clamp(34px,3.5vw,57px);color:#ffdb79;
+ text-shadow:0 2px 0 #a65c06,0 4px 0 #593000,0 7px 12px #000;letter-spacing:-1.2px}
+.motto{font-size:clamp(17px,1.8vw,27px);font-weight:1000;text-shadow:0 3px 5px #000}
+.flag{width:126px;top:12px;left:18px;filter:drop-shadow(0 7px 5px #0009)}
+.flag svg{border:3px solid #e7c66c;border-radius:5px;box-shadow:0 0 0 2px #071b43}
+.topline{grid-template-columns:1fr 1fr .55fr;gap:12px}
+.info{height:78px;border:4px solid #f4cf70;border-radius:27px;
+ background:linear-gradient(145deg,#1269c6 0%,#082e79 52%,#03153d 100%);
+ box-shadow:inset 0 0 0 2px #fff6,inset 0 0 23px #53d9ff9c,0 6px 13px #00102bcc}
+.info .ico{width:48px;height:48px}
+.info span{font-size:clamp(14px,1.2vw,19px)}
+.info strong{font-size:clamp(21px,2vw,31px)}
+.bellbox{height:82px}.bell{width:104px;height:104px;filter:drop-shadow(0 0 17px #ffb21b) drop-shadow(0 7px 5px #000a)}
+.ribbon{min-width:min(49%,720px);padding:7px 50px 10px;border:5px solid #fff1b2;border-radius:22px;
+ background:linear-gradient(180deg,#fff8c8 0%,#ffd34c 40%,#f19a0c 78%,#bd6500 100%);
+ box-shadow:0 0 0 3px #9a5100,0 7px 14px #0009,inset 0 0 12px #fff;color:#17102b;
+ font-size:clamp(29px,2.8vw,45px);text-shadow:0 2px 0 #fff7,0 3px 3px #a45a00}
+.main{grid-template-columns:minmax(340px,.9fr) minmax(590px,1.55fr);gap:15px}
+.timerpanel,.subjects{border:5px solid #47d9ff;border-radius:43px;
+ background:linear-gradient(145deg,#075fc5 0%,#073b91 34%,#041d55 72%,#020f35 100%);
+ box-shadow:inset 0 0 0 3px #e8fbff75,inset 0 0 32px #22c9ffad,0 10px 20px #00102bcc,0 0 18px #18aaff66}
+.timerpanel:before,.subjects:before{inset:9px;border:2px solid #b4f4ffb0;border-radius:32px;box-shadow:inset 0 0 20px #5adfff70}
+.timerpanel{padding:18px 15px}
+.timerlabel{font-size:clamp(29px,3vw,47px);color:#fff;text-shadow:0 3px 6px #000}
+.count{font-size:clamp(82px,9vw,148px);color:#ff3046;text-shadow:0 4px 0 #a30019,0 8px 0 #620018,0 12px 15px #000,0 0 22px #ff7c8a;letter-spacing:-5px}
+.tag{padding:8px 42px;border:4px solid #fff1ae;border-radius:16px;
+ background:linear-gradient(180deg,#fff4bd,#ffcf4c 60%,#d77b08);font-size:clamp(20px,2vw,30px);
+ box-shadow:0 5px 10px #0009,inset 0 0 8px #fff}
+.actions{gap:9px;margin-top:15px}
+.actions button{border-radius:15px;padding:10px 18px;font-size:clamp(13px,1vw,16px);box-shadow:0 4px 9px #0008,inset 0 1px 0 #fff9}
+.subjects{padding:13px;gap:11px}
+.subject{border:4px solid #b7f2ff;border-radius:25px;padding:9px 12px;
+ box-shadow:inset 0 0 0 2px #fff5,inset 0 0 20px #c0f7ff70,0 6px 11px #0009;
+ transition:transform .18s,filter .18s}
+.subject:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.subject:nth-child(3n+1){background:linear-gradient(145deg,#1598ff 0%,#0754b7 53%,#032b70 100%)}
+.subject:nth-child(3n+2){background:linear-gradient(145deg,#31d95d 0%,#0a9047 52%,#03542e 100%)}
+.subject:nth-child(3n){background:linear-gradient(145deg,#ff9c32 0%,#d75a0b 55%,#812700 100%)}
+.subject:nth-child(4n){background:linear-gradient(145deg,#b45af4 0%,#7024b5 55%,#35116f 100%)}
+.subject:nth-child(5n){background:linear-gradient(145deg,#16d5e6 0%,#078cae 55%,#034f70 100%)}
+.grade{font-size:clamp(14px,1.35vw,20px);text-shadow:0 2px 4px #00132c}
+.subname{font-size:clamp(18px,1.75vw,27px);text-shadow:0 3px 5px #00132c;line-height:1.12}
+.subject .symbol{width:clamp(42px,3.7vw,58px);height:clamp(42px,3.7vw,58px);filter:drop-shadow(0 3px 4px #000b)}
+nav{gap:11px}
+nav button{min-height:100px;border:4px solid #f5d17b;border-radius:30px;
+ background:linear-gradient(145deg,#1686dc 0%,#0751a5 42%,#031a4b 100%);
+ box-shadow:inset 0 0 0 2px #fff5,inset 0 0 22px #75dcff9c,0 7px 13px #000a;
+ font-size:clamp(15px,1.4vw,21px);text-shadow:0 2px 5px #000}
+nav button:nth-child(2n){background:linear-gradient(145deg,#16c5e8 0%,#0875b9 44%,#03285e 100%)}
+nav button .navico{width:42px;height:42px;color:#ffdc77;filter:drop-shadow(0 3px 4px #000)}
+footer{border:4px solid #edc363;border-radius:27px;padding:9px 20px;
+ background:linear-gradient(100deg,#020d2e 0%,#084c94 48%,#020d2e 100%);
+ box-shadow:inset 0 0 0 2px #fff5,inset 0 0 19px #55caff88,0 5px 12px #0009}
+.fixed{font-size:clamp(12px,1.2vw,17px);color:#ffe083}
+.principal{font-size:clamp(12px,1.2vw,17px);color:#ffe083}
+@media(max-width:1000px){.app{grid-template-rows:auto auto auto auto auto auto}.hero{padding:14px 85px}.main{grid-template-columns:minmax(270px,.85fr) minmax(0,1.4fr)}}
+@media(max-width:650px){.app{padding:7px;gap:8px}.hero{padding:14px 42px}.school{font-size:23px}.motto{font-size:13px}.flag{width:48px}.info{height:66px}.info .ico{width:28px;height:28px}.bell{width:48px;height:48px}.ribbon{font-size:22px}.main{grid-template-columns:1fr}.timerpanel{min-height:250px}.count{font-size:76px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,78px)}nav{grid-template-columns:repeat(2,1fr)}nav button{min-height:70px}footer{justify-content:center;text-align:center}}
+
 </style></head>
 <body><div class="app"><div class="school-skyline"></div>
 <header class="hero"><div class="school" id="schoolName">مدرسة الحميدية الثانوية للبنين</div><div class="motto" id="motto">بالعلم نرتقي ... وبالقيم نتميز</div><div class="flag" aria-label="علم الأردن"><svg viewBox="0 0 120 76"><path fill="#111" d="M0 0h120v25H0z"/><path fill="#fff" d="M0 25h120v26H0z"/><path fill="#087b43" d="M0 51h120v25H0z"/><path fill="#d71920" d="M0 0 48 38 0 76z"/><path fill="#fff" d="m16 23 2.5 7.2h7.6l-6.1 4.4 2.3 7.2-6.3-4.4-6.2 4.4 2.3-7.2L8 30.2h7.6z"/></svg></div></header>
