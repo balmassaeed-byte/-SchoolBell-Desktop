@@ -3,7 +3,7 @@ name: Build SchoolBell Windows Installer
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, 'feature/complete-schoolbell' ]
 
 permissions:
   contents: read
