@@ -301,6 +301,15 @@ nav .navico svg{filter:drop-shadow(1px 2px 1px #0008)}
 .topline .info{background:linear-gradient(120deg,rgba(3,33,95,.93),rgba(4,81,167,.88))}
 @media(max-width:1000px){.app:before{inset:100px 0 55px;background-position:center center}}
 
+
+/* Actual campus backdrop: offline vector artwork, replacing synthetic cloud/building gradients */
+body{background:#063b72!important}
+body:before{content:"";position:fixed;inset:0;z-index:-4;opacity:1;background:linear-gradient(180deg,rgba(3,20,58,.08),rgba(3,18,53,.62)),url("./assets/schoolbell-school-bg.svg") center center/cover no-repeat!important}
+.school-skyline{display:none!important}
+.app:before{background:linear-gradient(180deg,rgba(2,30,75,.18),rgba(2,24,67,.56))!important;backdrop-filter:blur(0px)}
+.timerpanel,.subjects{background:linear-gradient(145deg,rgba(5,67,177,.94),rgba(3,34,111,.96) 55%,rgba(2,20,68,.97))!important}
+.subject .symbol,nav button .navico,.info .ico{filter:drop-shadow(0 3px 1px #fff8) drop-shadow(0 6px 4px #00132f)!important;transform:perspective(120px) rotateY(-9deg) translateZ(5px)}
+.subject{box-shadow:inset 0 2px 3px #fff9,inset 0 -5px 9px #001a55aa,0 6px 10px #00102b99!important}
 </style></head>
 <body><div class="app"><div class="school-skyline"></div>
 <header class="hero"><div class="school" id="schoolName">مدرسة الحميدية الثانوية للبنين</div><div class="motto" id="motto">بالعلم نرتقي ... وبالقيم نتميز</div><div class="flag" aria-label="علم الأردن"><svg viewBox="0 0 120 76"><path fill="#111" d="M0 0h120v25H0z"/><path fill="#fff" d="M0 25h120v26H0z"/><path fill="#087b43" d="M0 51h120v25H0z"/><path fill="#d71920" d="M0 0 48 38 0 76z"/><path fill="#fff" d="m16 23 2.5 7.2h7.6l-6.1 4.4 2.3 7.2-6.3-4.4-6.2 4.4 2.3-7.2L8 30.2h7.6z"/></svg></div></header>
