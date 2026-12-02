@@ -285,6 +285,22 @@ nav .navico svg{filter:drop-shadow(1px 2px 1px #0008)}
 .bell{filter:drop-shadow(0 0 15px #ffc32b) drop-shadow(0 8px 5px #000b);transform-style:preserve-3d}
 .hourglass-art{filter:drop-shadow(0 5px 4px #000b) drop-shadow(0 0 9px #ffcc55)}
 
+
+/* Real school courtyard photograph behind the home dashboard */
+.app:before{
+ content:"";position:absolute;z-index:-2;inset:112px 0 62px;
+ background:
+ linear-gradient(180deg,rgba(3,24,66,.22) 0%,rgba(3,30,78,.38) 42%,rgba(1,15,48,.76) 100%),
+ url("./assets/schoolbell-school-bg.jpg") center center / cover no-repeat;
+ border:1px solid rgba(255,218,120,.45);border-radius:18px;
+ box-shadow:inset 0 0 70px rgba(0,20,60,.45);
+}
+.school-skyline{display:none!important}
+.hero,.topline,.ribbon,.main,nav,footer{position:relative}
+.timerpanel,.subjects{background:linear-gradient(145deg,rgba(5,62,151,.91),rgba(2,25,75,.94) 58%,rgba(1,14,48,.96))}
+.topline .info{background:linear-gradient(120deg,rgba(3,33,95,.93),rgba(4,81,167,.88))}
+@media(max-width:1000px){.app:before{inset:100px 0 55px;background-position:center center}}
+
 </style></head>
 <body><div class="app"><div class="school-skyline"></div>
 <header class="hero"><div class="school" id="schoolName">مدرسة الحميدية الثانوية للبنين</div><div class="motto" id="motto">بالعلم نرتقي ... وبالقيم نتميز</div><div class="flag" aria-label="علم الأردن"><svg viewBox="0 0 120 76"><path fill="#111" d="M0 0h120v25H0z"/><path fill="#fff" d="M0 25h120v26H0z"/><path fill="#087b43" d="M0 51h120v25H0z"/><path fill="#d71920" d="M0 0 48 38 0 76z"/><path fill="#fff" d="m16 23 2.5 7.2h7.6l-6.1 4.4 2.3 7.2-6.3-4.4-6.2 4.4 2.3-7.2L8 30.2h7.6z"/></svg></div></header>
