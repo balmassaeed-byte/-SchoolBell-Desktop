@@ -89,6 +89,43 @@ nav button .navico{color:#fff2b4}
 footer{border:3px solid #eab84a;border-radius:22px;background:linear-gradient(100deg,#031638,#0a4380 50%,#031638);font-size:clamp(12px,1.05vw,16px)}
 @media(max-width:1000px){html,body{height:auto;overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto auto auto auto auto auto}.main{grid-template-columns:minmax(270px,.85fr) minmax(0,1.4fr)}.subjects{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,90px)}.subject:nth-child(9){grid-column:1/-1}}
 @media(max-width:650px){.app{padding:7px;gap:8px}.hero{min-height:112px;padding:15px 42px}.school{font-size:23px;white-space:normal}.motto{font-size:13px}.topline{grid-template-columns:1fr 1fr;gap:6px}.info{height:66px;padding:5px;gap:6px;border-radius:16px}.bellbox{grid-column:1/-1;height:48px}.bell{width:48px;height:48px}.ribbon{min-width:76%;font-size:22px;padding:6px 22px}.main{grid-template-columns:1fr;gap:8px}.timerpanel{min-height:250px}.count{font-size:76px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,78px);padding:8px;gap:7px}nav{grid-template-columns:repeat(2,1fr);gap:7px}nav button{min-height:70px;font-size:13px}nav button:last-child{grid-column:1/-1}footer{justify-content:center;text-align:center;font-size:11px}.formgrid{grid-template-columns:1fr}}
+
+/* Reference-match refinement: compact proportions and stronger panel hierarchy */
+@media (min-width:1001px){
+  .app{
+    min-height:650px;
+    padding:9px 18px 8px;
+    gap:6px;
+    grid-template-rows:minmax(100px,13vh) minmax(60px,8vh) minmax(48px,7vh) minmax(250px,1fr) minmax(74px,10vh) minmax(44px,6vh);
+  }
+  .hero{padding:7px 150px 6px;border-width:4px;border-radius:36px}
+  .school{font-size:clamp(32px,3.25vw,50px)}
+  .motto{font-size:clamp(16px,1.55vw,23px);margin-top:1px}
+  .topline{gap:10px}
+  .info{height:clamp(58px,7.2vh,74px);border-width:3px;border-radius:23px}
+  .info .ico{width:43px;height:43px}
+  .info span{font-size:clamp(13px,1.05vw,16px)}
+  .info strong{font-size:clamp(20px,1.65vw,26px)}
+  .bell{width:clamp(76px,7.2vw,104px);height:clamp(76px,7.2vw,104px)}
+  .ribbon{padding:3px 38px 5px;font-size:clamp(23px,2.15vw,34px);border-width:3px}
+  .main{grid-template-columns:minmax(320px,.92fr) minmax(540px,1.55fr);gap:10px}
+  .timerpanel,.subjects{border-radius:30px}
+  .timerpanel{padding:10px}
+  .timerlabel{font-size:clamp(25px,2.3vw,36px)}
+  .count{font-size:clamp(68px,7.4vw,112px);margin:1px 0}
+  .tag{padding:5px 28px;font-size:clamp(17px,1.6vw,24px)}
+  .actions{gap:6px;margin-top:9px}
+  .actions button{padding:7px 13px;font-size:13px}
+  .subjects{padding:8px;gap:7px}
+  .subject{padding:6px 9px;border-radius:19px}
+  .subject .grade{font-size:clamp(12px,1.05vw,16px)}
+  .subject .subname{font-size:clamp(16px,1.35vw,21px)}
+  nav{gap:8px}
+  nav button{min-height:68px;border-radius:21px;font-size:clamp(13px,1.15vw,17px)}
+  nav button .navico{width:32px;height:32px;margin-bottom:1px}
+  footer{padding:5px 14px;border-radius:18px;font-size:clamp(11px,.95vw,14px)}
+}
+
 </style></head>
 <body><div class="app"><div class="school-skyline"></div>
 <header class="hero"><div class="school" id="schoolName">مدرسة الحميدية الثانوية للبنين</div><div class="motto" id="motto">بالعلم نرتقي ... وبالقيم نتميز</div><div class="flag" aria-label="علم الأردن"><svg viewBox="0 0 120 76"><path fill="#111" d="M0 0h120v25H0z"/><path fill="#fff" d="M0 25h120v26H0z"/><path fill="#087b43" d="M0 51h120v25H0z"/><path fill="#d71920" d="M0 0 48 38 0 76z"/><path fill="#fff" d="m16 23 2.5 7.2h7.6l-6.1 4.4 2.3 7.2-6.3-4.4-6.2 4.4 2.3-7.2L8 30.2h7.6z"/></svg></div></header>
